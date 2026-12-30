@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMS EMBA Sem IV — Course Selection Form</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F5F1E9;
+    --surface: #FFFFFF;
+    --surface-2: #FBF7EE;
+    --ink: #1A1815;
+    --ink-soft: #4A4238;
+    --ink-mute: #8B7355;
+    --border: #E8E0D0;
+    --accent: #C2410C;
+    --accent-soft: #FEE4D6;
+    --success: #1F5433;
+    --success-soft: #DCF4E3;
+    --amber: #F5B841;
+    --amber-soft: #FEF3C7;
+  }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 24px 16px 96px; }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  /* Header */
+  .header { margin-bottom: 22px; text-align: center; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 600; margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px; color: var(--ink-soft); max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Info banner */
+  .info-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .info-banner strong { color: var(--ink); }
+  .info-banner ul { margin-top: 6px; padding-left: 18px; }
+  .info-banner li { margin-bottom: 3px; }
+
+  /* Sections */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .section-num {
+    background: var(--ink); color: var(--bg);
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 17px; font-weight: 600; color: var(--ink);
+  }
+  .section-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+    padding: 3px 8px; border-radius: 10px; text-transform: uppercase;
+    margin-left: auto;
+  }
+  .badge-core { background: var(--success-soft); color: var(--success); }
+  .badge-pick { background: var(--accent-soft); color: var(--accent); }
+  .badge-flex { background: var(--amber-soft); color: #92400E; }
+
+  .section-hint {
+    font-size: 12.5px; color: var(--ink-mute); margin-bottom: 12px;
+  }
+
+  /* Input fields */
+  .field-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label.field-label {
+    display: block; font-size: 13px; font-weight: 500;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .required { color: var(--accent); margin-left: 2px; }
+  input[type="text"], input[type="email"], input[type="number"], textarea {
+    width: 100%; padding: 10px 12px;
+    font-size: 14px; font-family: inherit;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-2); color: var(--ink);
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus, textarea:focus {
+    outline: none; border-color: var(--ink);
+    background: var(--surface);
+  }
+  textarea { resize: vertical; min-height: 76px; }
+
+  /* Core card */
+  .core-card {
+    background: var(--success-soft);
+    border: 1px solid #B7E4C7;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+  }
+  .core-card input[type="checkbox"] {
+    margin-top: 3px; width: 17px; height: 17px;
+    accent-color: var(--success); flex-shrink: 0;
+  }
+  .core-code {
+    font-family: "SF Mono", Monaco, "Cascadia Mono", monospace;
+    font-size: 12px; font-weight: 600; color: var(--success);
+    background: var(--surface); padding: 2px 7px; border-radius: 5px;
+    margin-right: 6px; display: inline-block;
+  }
+
+  /* Sub-group label for half-sem days */
+  .slot-group-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--ink-mute);
+    margin: 12px 0 6px;
+  }
+  .slot-group-label:first-child { margin-top: 0; }
+
+  /* Course picker */
+  .elective-picker {
+    display: grid; gap: 8px;
+  }
+  .elective-option {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; border: 1px solid var(--border);
+    border-radius: 10px; cursor: pointer; background: var(--surface-2);
+    transition: all 0.15s;
+  }
+  .elective-option:hover { border-color: var(--ink-mute); }
+  .elective-option input[type="radio"],
+  .elective-option input[type="checkbox"] {
+    margin-top: 3px; accent-color: var(--accent);
+    width: 16px; height: 16px; flex-shrink: 0;
+  }
+  .elective-option.selected {
+    background: var(--accent-soft); border-color: var(--accent);
+  }
+  .elective-option.none-option.selected {
+    background: #EFECE4; border-color: var(--ink-mute);
+  }
+  .elective-option-content { flex: 1; }
+  .course-code {
+    font-family: "SF Mono", Monaco, "Cascadia Mono", monospace;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    background: var(--surface); padding: 2px 7px; border-radius: 5px;
+    display: inline-block; margin-right: 6px;
+  }
+  .elective-option-name {
+    font-size: 14px; font-weight: 600; color: var(--ink);
+  }
+  .elective-option-meta {
+    font-size: 12px; color: var(--ink-mute); margin-top: 3px;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .pill {
+    font-size: 10.5px; font-weight: 600; padding: 1px 7px;
+    border-radius: 999px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--ink-soft);
+  }
+  .pill-cr { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .pill-dual { background: #E0F2FE; color: #075985; border-color: #BAE6FD; }
+  .pill-warn { background: var(--amber-soft); color: #92400E; border-color: #FDE68A; }
+
+  /* Conditional audit field */
+  .conditional-field {
+    display: none; margin-top: 12px;
+  }
+  .conditional-field.active { display: block; }
+
+  /* Sticky Credit Bar */
+  .credit-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--ink); color: var(--bg);
+    padding: 12px 16px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+  .credit-bar-inner {
+    max-width: 760px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .credit-stats {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .credit-stat strong { font-size: 15px; color: #FFFFFF; }
+  .credit-pill {
+    font-size: 11.5px; font-weight: 600; padding: 4px 10px;
+    border-radius: 999px; background: rgba(255,255,255,0.14); color: #FDE68A;
+  }
+  .credit-pill.ok { background: var(--success); color: #DCF4E3; }
+
+  /* Submit */
+  .submit-row {
+    display: flex; justify-content: center; margin-top: 24px;
+  }
+  button.submit-btn {
+    background: var(--ink); color: var(--bg);
+    border: none; padding: 14px 36px;
+    font-size: 15px; font-weight: 600;
+    border-radius: 10px; cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  button.submit-btn:hover { background: #000000; }
+  button.submit-btn:disabled {
+    background: var(--ink-mute); cursor: not-allowed;
+  }
+
+  /* Status messages */
+  .status-msg {
+    margin-top: 14px; padding: 12px 16px;
+    border-radius: 8px; font-size: 13px;
+    text-align: center; display: none;
+  }
+  .status-msg.success {
+    background: var(--success-soft); color: var(--success);
+    border: 1px solid var(--success); display: block;
+  }
+  .status-msg.error {
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px solid var(--accent); display: block;
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 16px 10px 110px; }
+    h1 { font-size: 22px; }
+    .section { padding: 16px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .credit-bar-inner { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="eyebrow">DMS, IIT Delhi · EMBA (2025–27)</div>
+    <h1>Semester IV Course Selection</h1>
+    <p class="subtitle">Record your tentative evening elective choices (6:15 PM – 9:15 PM) for Semester II, 2026–27 so we can coordinate batch demand and flag ERP issues early.</p>
+  </div>
+
+  <div class="info-banner">
+    <strong>Before you submit:</strong>
+    <ul>
+      <li><strong>Official registration</strong> happens directly on the <strong>IITD ERP Portal</strong> starting 1 Jan 2027. This form is for internal batch coordination only.</li>
+      <li><strong>Credit target:</strong> 6 Elective Credits + 3 Credits MBA Project (54-credit DMS structure; pending PGP confirmation on 54 vs. 57 credits).</li>
+      <li><strong>Clash protection:</strong> On Tuesday &amp; Wednesday you can pick <em>either</em> one 3-credit full-sem course <em>or</em> a 1st-Half + 2nd-Half pair (1.5 + 1.5 Cr).</li>
+    </ul>
+  </div>
+
+  <form id="courseForm">
+
+    <!-- SECTION 1: STUDENT DETAILS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">Your details</div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="name">Full Name<span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="e.g. Rahul Buswala">
+        </div>
+        <div class="field">
+          <label class="field-label" for="entry">Entry Number<span class="required">*</span></label>
+          <input type="text" id="entry" name="entry" placeholder="e.g. 2025SME6514">
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="email">IITD Email ID<span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="e.g. sme256514@iitd.ac.in">
+        </div>
+        <div class="field">
+          <label class="field-label" for="credits_completed">Credits Completed (Sem I–III)</label>
+          <input type="number" id="credits_completed" name="credits_completed" step="0.5" min="0" max="60" placeholder="e.g. 45">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: MANDATORY CORE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">Mandatory Program Core</div>
+        <span class="section-badge badge-core">Required</span>
+      </div>
+      <label class="core-card">
+        <input type="checkbox" id="core_mdd803" name="core_mdd803" value="MDD803" checked>
+        <div>
+          <span class="core-code">MDD803</span>
+          <span class="elective-option-name">MBA Project</span>
+          <div class="elective-option-meta" style="color: var(--success);">
+            <span>3 Credits · L-T-P: 0-0-6 · Coordinators: Prof. Vignesh &amp; Prof. Amit · Viva: 10 May 2027</span>
+          </div>
+        </div>
+      </label>
+    </div>
+
+    <!-- SECTION 3: MONDAY -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">Monday (Slot V / V1)</div>
+        <span class="section-badge badge-pick">Pick one or none</span>
+      </div>
+      <div class="elective-picker" data-day="monday">
+        <label class="elective-option">
+          <input type="radio" name="monday" value="MSL823/7713" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL823/7713</span>
+            <span class="elective-option-name">Strategic Change and Flexibility</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Strategy</span>
+              <span>Prof. Sushil / Rishika Nayyar · Room 511</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="monday" value="MSL804" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL804</span>
+            <span class="elective-option-name">Procurement Management</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Operations</span>
+              <span class="pill pill-warn">Verify on ERP</span>
+              <span>Prof. Shusil Punia · Room LH-2</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="monday" value="MSL805/7621" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL805/7621</span>
+            <span class="elective-option-name">Services Operations Management</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Operations</span>
+              <span>Prof. Ravi Shankar · Room 205</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="monday" value="MSL7104" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MSL7104</span>
+            <span class="elective-option-name">Business Plan and Appraisal</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 1st Half (V1)</span>
+              <span class="pill">Finance</span>
+              <span>Prof. Shveta Singh · Room LH-1</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option none-option selected">
+          <input type="radio" name="monday" value="None" data-credits="0" checked>
+          <div class="elective-option-content">
+            <span class="elective-option-name">No course on Monday</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SECTION 4: TUESDAY -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">Tuesday (Slot R / R1 / R2)</div>
+        <span class="section-badge badge-flex">Full Sem OR R1 + R2</span>
+      </div>
+      <p class="section-hint">Pick <strong>either</strong> one Full-Sem (3 Cr) course, <strong>or</strong> up to one 1st-Half (R1) + one 2nd-Half (R2) course. Clashing options auto-deselect.</p>
+      <div class="elective-picker" data-day="tuesday" data-mode="hybrid">
+        <div class="slot-group-label">Full Semester (Slot R · 3 Credits)</div>
+        <label class="elective-option">
+          <input type="checkbox" name="tuesday" value="MSL818/7618" data-slot="full" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL818/7618</span>
+            <span class="elective-option-name">Industrial Waste Management</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Operations</span>
+              <span>Prof. Jitender Madaan · Room LH-2</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="checkbox" name="tuesday" value="MSL832/8320" data-slot="full" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL832/8320</span>
+            <span class="elective-option-name">Managing Innovation for Organizational Effectiveness</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Strategy</span>
+              <span>Prof. Rishika Nayyar (GF) · Room 511</span>
+            </div>
+          </div>
+        </label>
+
+        <div class="slot-group-label">Half Semester Pairable (1.5 Credits Each)</div>
+        <label class="elective-option">
+          <input type="checkbox" name="tuesday" value="MSL733" data-slot="h1" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MSL733</span>
+            <span class="elective-option-name">Organization Theory</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 1st Half (R1)</span>
+              <span class="pill">HR/OB</span>
+              <span>Prof. Vivek Mishra · Room 205</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="checkbox" name="tuesday" value="MDL809/7514" data-slot="h2" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MDL809/7514</span>
+            <span class="elective-option-name">Career Management Strategies</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 2nd Half (R2)</span>
+              <span class="pill">HR/OB</span>
+              <span>Prof. Vivek Nair · Room 205</span>
+            </div>
+          </div>
+        </label>
+
+        <label class="elective-option none-option selected" style="margin-top: 4px;">
+          <input type="checkbox" name="tuesday" value="None" data-slot="none" data-credits="0" checked>
+          <div class="elective-option-content">
+            <span class="elective-option-name">No course on Tuesday</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SECTION 5: WEDNESDAY -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title">Wednesday (Slot S / S1 / S2)</div>
+        <span class="section-badge badge-flex">Full Sem OR S1 + S2</span>
+      </div>
+      <p class="section-hint">Pick <strong>either</strong> one Full-Sem (3 Cr) course, <strong>or</strong> at most one 1st-Half (S1) + at most one 2nd-Half (S2) course.</p>
+      <div class="elective-picker" data-day="wednesday" data-mode="hybrid">
+        <div class="slot-group-label">Full Semester (Slot S · 3 Credits)</div>
+        <label class="elective-option">
+          <input type="checkbox" name="wednesday" value="MSL841/7617" data-slot="full" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL841/7617</span>
+            <span class="elective-option-name">Supply Chain Analytics</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Operations</span>
+              <span>Prof. Gourav Dwivedi · Room 511</span>
+            </div>
+          </div>
+        </label>
+
+        <div class="slot-group-label">1st Half Only (Slot S1 · Pick at most one)</div>
+        <label class="elective-option">
+          <input type="checkbox" name="wednesday" value="MSL7317" data-slot="h1" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MSL7317</span>
+            <span class="elective-option-name">Generative Artificial Intelligence for Managers</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 1st Half (S1)</span>
+              <span class="pill">ISM</span>
+              <span>Prof. Arpan Kar (GF) · Room 205</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="checkbox" name="wednesday" value="MSL7123" data-slot="h1" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MSL7123</span>
+            <span class="elective-option-name">Foundations in FinTech</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 1st Half (S1)</span>
+              <span class="pill pill-dual">Counts for Finance &amp; ISM</span>
+              <span>Prof. Sonali Jain · Room LH-1</span>
+            </div>
+          </div>
+        </label>
+
+        <div class="slot-group-label">2nd Half Only (Slot S2 · Pick at most one)</div>
+        <label class="elective-option">
+          <input type="checkbox" name="wednesday" value="MSL851/7715" data-slot="h2" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MSL851/7715</span>
+            <span class="elective-option-name">Strategic Alliance</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 2nd Half (S2)</span>
+              <span class="pill">Strategy</span>
+              <span>Prof. Sanjay Dhir · Room 205</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="checkbox" name="wednesday" value="MSL7627" data-slot="h2" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MSL7627</span>
+            <span class="elective-option-name">Digital Supply Chain Management</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 2nd Half (S2)</span>
+              <span class="pill pill-dual">Counts for Ops &amp; ISM</span>
+              <span class="pill pill-warn">Room TBA</span>
+              <span>Prof. Mohammed Nawazish</span>
+            </div>
+          </div>
+        </label>
+
+        <label class="elective-option none-option selected" style="margin-top: 4px;">
+          <input type="checkbox" name="wednesday" value="None" data-slot="none" data-credits="0" checked>
+          <div class="elective-option-content">
+            <span class="elective-option-name">No course on Wednesday</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SECTION 6: THURSDAY -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <div class="section-title">Thursday (Slot T)</div>
+        <span class="section-badge badge-pick">Pick one or none</span>
+      </div>
+      <div class="elective-picker" data-day="thursday">
+        <label class="elective-option">
+          <input type="radio" name="thursday" value="MDL810/7412" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MDL810/7412</span>
+            <span class="elective-option-name">Consumer Behavior</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Marketing</span>
+              <span>Prof. Biswajita Parida · Room LH-1</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="thursday" value="MSL894/8894" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL894/8894</span>
+            <span class="elective-option-name">Social Media and Business Practices</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">ISM</span>
+              <span>Prof. Vignesh · Room 511</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="thursday" value="MSL842/7616" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL842/7616</span>
+            <span class="elective-option-name">Supply Chain Modelling</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Operations</span>
+              <span>Prof. Prasanna R · Room 205</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="thursday" value="MDL803" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MDL803</span>
+            <span class="elective-option-name">Fixed Income Securities</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Finance</span>
+              <span>Prof. Smita Kashiramka (GF) · Room LH-3</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option none-option selected">
+          <input type="radio" name="thursday" value="None" data-credits="0" checked>
+          <div class="elective-option-content">
+            <span class="elective-option-name">No course on Thursday</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SECTION 7: FRIDAY -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <div class="section-title">Friday (Slot U / U1)</div>
+        <span class="section-badge badge-pick">Pick one or none</span>
+      </div>
+      <div class="elective-picker" data-day="friday">
+        <label class="elective-option">
+          <input type="radio" name="friday" value="MSL865/7865" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL865/7865</span>
+            <span class="elective-option-name">Sales Management</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Marketing</span>
+              <span>Prof. Harish Chaudhry · Room LH-1</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="friday" value="MSL897/8970" data-credits="3">
+          <div class="elective-option-content">
+            <span class="course-code">MSL897/8970</span>
+            <span class="elective-option-name">Consultancy Process and Skills</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">3 Cr · Full Sem</span>
+              <span class="pill">Strategy</span>
+              <span>Prof. Sanjay Dhir (GF) · Room 205</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option">
+          <input type="radio" name="friday" value="MSL7334" data-credits="1.5">
+          <div class="elective-option-content">
+            <span class="course-code">MSL7334</span>
+            <span class="elective-option-name">IT/ITES Consulting</span>
+            <div class="elective-option-meta">
+              <span class="pill pill-cr">1.5 Cr · 1st Half (U1)</span>
+              <span class="pill">ISM</span>
+              <span>Prof. Arpan Kar (GF) · Room 511</span>
+            </div>
+          </div>
+        </label>
+        <label class="elective-option none-option selected">
+          <input type="radio" name="friday" value="None" data-credits="0" checked>
+          <div class="elective-option-content">
+            <span class="elective-option-name">No course on Friday</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SECTION 8: AUDIT & NOTES -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <div class="section-title">Audit &amp; Additional Remarks</div>
+      </div>
+      <div class="field">
+        <label class="field-label">Do you plan to Audit any additional course? (Requires Program Coordinator approval)</label>
+        <div class="elective-picker" data-day="audit">
+          <label class="elective-option none-option selected">
+            <input type="radio" name="audit_plan" value="No" checked>
+            <div class="elective-option-content">
+              <span class="elective-option-name">No</span>
+            </div>
+          </label>
+          <label class="elective-option">
+            <input type="radio" name="audit_plan" value="Yes">
+            <div class="elective-option-content">
+              <span class="elective-option-name">Yes — I plan to audit an additional course</span>
+            </div>
+          </label>
+        </div>
+        <div class="conditional-field" id="auditCoursesWrap">
+          <label class="field-label" for="audit_courses">Course code(s) you plan to Audit</label>
+          <input type="text" id="audit_courses" name="audit_courses" placeholder="e.g. MSL7317, MDL803">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 16px;">
+        <label class="field-label" for="remarks">Any ERP issues, daytime course interest (e.g., MSL806 M&amp;A), or doubts for CR / PGP Office?</label>
+        <textarea id="remarks" name="remarks" placeholder="Optional — share any questions or issues you want raised with the PGP Office..."></textarea>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Course Selection</button>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+
+  </form>
+</div>
+
+<!-- STICKY CREDIT COUNTER BAR -->
+<div class="credit-bar">
+  <div class="credit-bar-inner">
+    <div class="credit-stats">
+      <span class="credit-stat">Core: <strong id="coreCrDisplay">3</strong> Cr</span>
+      <span class="credit-stat">Electives: <strong id="electiveCrDisplay">0</strong> Cr</span>
+      <span class="credit-stat">Sem IV Total: <strong id="totalCrDisplay">3</strong> Cr</span>
+    </div>
+    <span class="credit-pill" id="creditStatusPill">Select at least 6 elective credits</span>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // CONFIG — PASTE YOUR NEW GOOGLE APPS SCRIPT WEB APP URL HERE
+  // ============================================================
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5YUdfVuThagiRD6pJxk_71Ba04swqL_jE3l4Bh2_jgP49d03ixccNbtP2VO7gMrUPpQ/exec";
+
+  // Helper: sync visual .selected class on all options inside a picker
+  function syncPickerUI(picker) {
+    picker.querySelectorAll(".elective-option").forEach(opt => {
+      const inp = opt.querySelector("input");
+      opt.classList.toggle("selected", inp && inp.checked);
+    });
+  }
+
+  // Hybrid clash-free logic for Tuesday & Wednesday
+  document.querySelectorAll('.elective-picker[data-mode="hybrid"]').forEach(picker => {
+    picker.addEventListener("change", (e) => {
+      const target = e.target;
+      if (target.type !== "checkbox") return;
+
+      const slot = target.getAttribute("data-slot");
+      const allBoxes = Array.from(picker.querySelectorAll('input[type="checkbox"]'));
+      const noneBox = allBoxes.find(b => b.getAttribute("data-slot") === "none");
+
+      if (target.checked) {
+        if (slot === "none") {
+          allBoxes.forEach(b => { if (b !== target) b.checked = false; });
+        } else if (slot === "full") {
+          allBoxes.forEach(b => { if (b !== target) b.checked = false; });
+        } else if (slot === "h1" || slot === "h2") {
+          // Uncheck None, any Full-Sem, and any OTHER course in the same half
+          allBoxes.forEach(b => {
+            const bSlot = b.getAttribute("data-slot");
+            if (b !== target && (bSlot === "none" || bSlot === "full" || bSlot === slot)) {
+              b.checked = false;
+            }
+          });
+        }
+      } else {
+        // If nothing is checked, fall back to None
+        const anyChecked = allBoxes.some(b => b.checked);
+        if (!anyChecked && noneBox) noneBox.checked = true;
+      }
+
+      syncPickerUI(picker);
+      updateCreditCounter();
+    });
+  });
+
+  // Standard radio pickers (Mon, Thu, Fri, Audit)
+  document.querySelectorAll('.elective-picker:not([data-mode="hybrid"])').forEach(picker => {
+    picker.addEventListener("change", () => {
+      syncPickerUI(picker);
+      if (picker.getAttribute("data-day") === "audit") {
+        const auditYes = document.querySelector('input[name="audit_plan"]:checked').value === "Yes";
+        document.getElementById("auditCoursesWrap").classList.toggle("active", auditYes);
+      }
+      updateCreditCounter();
+    });
+  });
+
+  // Core checkbox updates counter
+  document.getElementById("core_mdd803").addEventListener("change", updateCreditCounter);
+
+  // Live credit counter
+  function getCreditTotals() {
+    const coreCr = document.getElementById("core_mdd803").checked ? 3 : 0;
+    let electiveCr = 0;
+
+    document.querySelectorAll('#courseForm input[data-credits]:checked').forEach(inp => {
+      electiveCr += parseFloat(inp.getAttribute("data-credits") || "0");
+    });
+
+    return { coreCr, electiveCr, totalCr: coreCr + electiveCr };
+  }
+
+  function updateCreditCounter() {
+    const { coreCr, electiveCr, totalCr } = getCreditTotals();
+    document.getElementById("coreCrDisplay").textContent = coreCr;
+    document.getElementById("electiveCrDisplay").textContent = electiveCr;
+    document.getElementById("totalCrDisplay").textContent = totalCr;
+
+    const pill = document.getElementById("creditStatusPill");
+    if (electiveCr < 6) {
+      pill.textContent = `Need ${(6 - electiveCr).toFixed(1).replace(/\.0$/, "")} more elective Cr (for 54-Cr track)`;
+      pill.classList.remove("ok");
+    } else if (electiveCr === 6) {
+      pill.textContent = "✓ Matches 54-credit track (6 Cr electives)";
+      pill.classList.add("ok");
+    } else if (electiveCr === 9) {
+      pill.textContent = "✓ Matches 57-credit track (9 Cr electives)";
+      pill.classList.add("ok");
+    } else {
+      pill.textContent = `✓ ${electiveCr} elective credits selected`;
+      pill.classList.add("ok");
+    }
+  }
+
+  // Get selected values for a day
+  function getDaySelection(dayName) {
+    const checked = Array.from(document.querySelectorAll(`input[name="${dayName}"]:checked`))
+      .map(el => el.value)
+      .filter(v => v !== "None");
+    return checked.length ? checked.join(" + ") : "None";
+  }
+
+  // Validate form
+  function validateForm(formEl) {
+    const name = formEl.querySelector("#name").value.trim();
+    if (!name) return { el: formEl.querySelector("#name"), msg: "Please enter your full name." };
+
+    const entry = formEl.querySelector("#entry").value.trim();
+    if (!entry) return { el: formEl.querySelector("#entry"), msg: "Please enter your entry number (e.g., 2025SME6514)." };
+
+    const email = formEl.querySelector("#email").value.trim();
+    if (!email || !email.includes("@")) return { el: formEl.querySelector("#email"), msg: "Please enter a valid IITD email ID." };
+
+    const { electiveCr } = getCreditTotals();
+    if (electiveCr === 0) {
+      return { el: document.querySelector('[data-day="monday"]'), msg: "Please select at least one elective course." };
+    }
+
+    return null;
+  }
+
+  // Submit handler
+  document.getElementById("courseForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const form = e.target;
+
+    const problem = validateForm(form);
+    if (problem) {
+      statusMsg.className = "status-msg error";
+      statusMsg.textContent = "✗ " + problem.msg;
+      if (problem.el) {
+        problem.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        try { problem.el.focus(); } catch (_) {}
+      }
+      return;
+    }
+
+    if (SCRIPT_URL === "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
+      statusMsg.className = "status-msg error";
+      statusMsg.textContent = "✗ Setup incomplete: Paste your Google Apps Script Web App URL into SCRIPT_URL in index.html.";
+      return;
+    }
+
+    const { coreCr, electiveCr, totalCr } = getCreditTotals();
+    const auditPlan = document.querySelector('input[name="audit_plan"]:checked').value;
+
+    const payload = {
+      submitted_at: new Date().toISOString(),
+      name: form.querySelector("#name").value.trim(),
+      entry: form.querySelector("#entry").value.trim().toUpperCase(),
+      email: form.querySelector("#email").value.trim().toLowerCase(),
+      credits_completed: form.querySelector("#credits_completed").value.trim() || "",
+      core_mdd803: form.querySelector("#core_mdd803").checked ? "Yes (3 Cr)" : "No",
+      monday: getDaySelection("monday"),
+      tuesday: getDaySelection("tuesday"),
+      wednesday: getDaySelection("wednesday"),
+      thursday: getDaySelection("thursday"),
+      friday: getDaySelection("friday"),
+      elective_credits: electiveCr,
+      sem4_total_credits: totalCr,
+      audit_plan: auditPlan,
+      audit_courses: auditPlan === "Yes" ? form.querySelector("#audit_courses").value.trim() : "",
+      remarks: form.querySelector("#remarks").value.trim()
+    };
+
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+    statusMsg.className = "status-msg";
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      statusMsg.className = "status-msg success";
+      statusMsg.textContent = `✓ Response recorded for ${payload.entry}! (${electiveCr} elective Cr + ${coreCr} core Cr). Remember to register officially on IITD ERP.`;
+      btn.textContent = "Submitted";
+      statusMsg.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { btn.disabled = false; btn.textContent = "Update / Submit Again"; }, 3500);
+    } catch (err) {
+      statusMsg.className = "status-msg error";
+      statusMsg.textContent = "✗ Submission failed. Please check your internet connection and try again.";
+      btn.disabled = false;
+      btn.textContent = "Submit Course Selection";
+    }
+  });
+
+  // Initial counter render
+  updateCreditCounter();
+</script>
+</body>
+</html>
